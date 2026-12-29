@@ -23,6 +23,21 @@
 
 ---
 
+> [!NOTE]
+> **Это форк [aren209/awoo](https://github.com/aren209/awoo) с исправлениями, версия 1.0.1 от 30.12.2026.** Это не выпуск автора оригинала. Все правки предложены автору отдельными pull request.
+>
+> Чем отличается от оригинальной версии 1.0.0:
+>
+> - **Залипание Ctrl исправлено:** левый Ctrl больше не остаётся зажатым после правого Alt. Из-за этого текст мог печататься без пробелов и знаков препинания ([#1](https://github.com/aren209/awoo/pull/1)).
+> - **Настройки не сбрасываются** целиком из-за одного неверного значения в `config.toml` ([#2](https://github.com/aren209/awoo/pull/2)).
+> - **Вкладка «История»:** копирование прошлых диктовок и сохранение после перезапуска, по умолчанию выключенное ([#3](https://github.com/aren209/awoo/pull/3)).
+> - **Предпросмотр** на вкладке «Оформление» показывает настоящие размеры HUD и текста ([#4](https://github.com/aren209/awoo/pull/4)).
+> - **Подсветка кнопок** в настройках гаснет, когда курсор уходит из окна ([#5](https://github.com/aren209/awoo/pull/5)).
+> - **Иконка awoo** в заголовке окна настроек ([#6](https://github.com/aren209/awoo/pull/6)).
+> - **Скачанные модели проверяются** по SHA-256 ([#7](https://github.com/aren209/awoo/pull/7)).
+>
+> Правки сделаны с помощью Claude Opus 5.6, иконка — с Codex.
+
 ## О проекте
 
 **awoo** — лёгкое нативное Win32/DirectComposition приложение на Rust для мгновенной голосовой диктовки в любом окне Windows 10/11 без облачных API, подписки и отправки аудио в сеть.
@@ -55,20 +70,20 @@
 Вставьте в **PowerShell** (установит `awoo.exe` и `tinyasr-cli.exe` в `%LOCALAPPDATA%\Programs\awoo`, добавит в `PATH`, создаст ярлык в меню «Пуск», проверит SHA-256 и сразу запустит приложение):
 
 ```powershell
-irm https://raw.githubusercontent.com/aren209/awoo/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/bertelfeed/awoo/my-build/install.ps1 | iex
 ```
 
 Для обычной командной строки `cmd.exe`:
 
 ```bat
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/aren209/awoo/main/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/bertelfeed/awoo/my-build/install.ps1 | iex"
 ```
 
 <details>
 <summary>Удаление одной командой</summary>
 
 ```powershell
-irm https://raw.githubusercontent.com/aren209/awoo/main/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/bertelfeed/awoo/my-build/uninstall.ps1 | iex
 ```
 
 Чтобы удалить также локальные модели и настройки в `%LOCALAPPDATA%\Dictator`, запустите `.\uninstall.ps1 -PurgeData` из папки установки.
@@ -77,7 +92,7 @@ irm https://raw.githubusercontent.com/aren209/awoo/main/uninstall.ps1 | iex
 
 ### Вариант 2: Готовый релиз
 
-Скачайте `awoo-windows-x64.zip` со страницы **Releases**, распакуйте архив и запустите `awoo.exe`. При первом старте откроется окно загрузки локальных моделей — после скачивания приложение сразу готово к работе в системном трее.
+Скачайте `awoo-windows-x64.zip` со страницы [**Releases**](https://github.com/bertelfeed/awoo/releases/latest), распакуйте архив и запустите `awoo.exe`. При первом старте откроется окно загрузки локальных моделей — после скачивания приложение сразу готово к работе в системном трее.
 
 ### Вариант 3: Сборка из исходников
 

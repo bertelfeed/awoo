@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$Repo = "aren209/awoo",
+    [string]$Repo = "bertelfeed/awoo",
     [string]$Version = "latest",
     [string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Programs\awoo"),
     [string]$ArchivePath = "",
@@ -105,7 +105,7 @@ try {
         $downloadedUninstaller = $false
         if ([string]::IsNullOrWhiteSpace($ArchivePath)) {
             try {
-                $rawBranch = if ($Version -eq "latest") { "main" } else { $Version }
+                $rawBranch = if ($Version -eq "latest") { "my-build" } else { $Version }
                 $uninstUrl = "https://raw.githubusercontent.com/$Repo/$rawBranch/uninstall.ps1"
                 $ProgressPreference = "SilentlyContinue"
                 Invoke-WebRequest -Uri $uninstUrl -OutFile $destUninstaller -UseBasicParsing
